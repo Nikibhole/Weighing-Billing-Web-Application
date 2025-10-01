@@ -1,0 +1,29 @@
+{% extends "services/base_service.html" %}
+{% load static %}
+
+{% block content %}
+{% with title="Warranty & Support" subtitle="Comprehensive protection and assistance for your products." %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">{{ title }}</h2>
+        <p class="fs-5 text-muted">{{ subtitle }}</p>
+    </div>
+
+    <div class="fs-5 text-muted" style="max-width: 800px; margin: auto;">
+        <p>All our products come with reliable warranty and dedicated customer support to keep your operations smooth.</p>
+        <ul>
+            <li>Manufacturer and service warranty coverage</li>
+            <li>Responsive customer support for queries and issues</li>
+            <li>Extended support plans available</li>
+        </ul>
+        <p>Rest assured that your investment is protected and assistance is always just a call or email away.</p>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'accounts:contact' %}" class="btn btn-primary btn-lg shadow-sm" style="border-radius: 10px;">
+                Contact Us for Support
+            </a>
+        </div>
+    </div>
+</div>
+{% endwith %}
+{% endblock %}

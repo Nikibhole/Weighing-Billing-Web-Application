@@ -1,0 +1,10 @@
+{% extends 'accounts/index.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2>OTP has been resent successfully ✅</h2>
+    <p>Please check your email or mobile again.</p>
+    <a href="{% url 'verify-otp' %}" class="btn btn-primary mt-3">Go to OTP Page</a>
+</div>
+
+{% endblock %}

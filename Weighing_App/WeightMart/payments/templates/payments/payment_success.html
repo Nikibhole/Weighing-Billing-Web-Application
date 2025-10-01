@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card p-5 shadow-sm text-center mx-auto" style="max-width: 500px; border-radius: 15px;">
+        <div class="mb-4">
+            <img src="{% static 'imgs/success.png' %}" alt="Success" style="height: 80px;">
+        </div>
+
+        <h2 class="text-success mb-3">Payment Successful!</h2>
+        <p class="mb-2">Order ID: <strong>#{{ order.id }}</strong></p>
+        <p class="mb-4">Total Paid: <strong>₹{{ order.total_amount }}</strong></p>
+
+        <h5 class="mb-3">Order Summary:</h5>
+        <ul class="list-group list-group-flush mb-4 text-start">
+            {% for item in order.orderitem_set.all %}
+            <li class="list-group-item">
+                {{ item.product.name }} – Qty: {{ item.quantity }} – ₹{{ item.price }}
+            </li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'home' %}" class="btn btn-primary w-100 mb-2">Continue Shopping</a>
+        <a href="{% url 'orders' %}" class="btn btn-secondary w-100">View My Orders</a>
+    </div>
+</div>
+{% endblock %}

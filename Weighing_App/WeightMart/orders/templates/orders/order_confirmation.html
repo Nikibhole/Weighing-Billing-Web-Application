@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thank You | WeightMart</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; }
+        .container { max-width: 700px; margin: auto; background: #f9f9f9; padding: 30px; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        .btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Thank You for Your Order!</h2>
+    <p><strong>Order #{{ order.id }}</strong></p>
+    <p>Date: {{ order.created_at|date:"F d, Y, g:i a" }}</p>
+    <p>Status: {{ order.status|capfirst }}</p>
+    <p>Total Amount: ₹{{ order.total_amount }}</p>
+
+    <h3>Items</h3>
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+        </tr>
+        {% for item in order.items.all %}
+        <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>₹{{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'products:product_list' %}" class="btn">Continue Shopping</a>
+</div>
+</body>
+</html>

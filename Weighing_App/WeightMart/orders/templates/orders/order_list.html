@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Page Title -->
+    <h3 class="mb-4 fw-bold text-center text-primary">My Orders</h3>
+
+    <!-- Messages as Toasts -->
+    {% if messages %}
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1055;">
+        {% for message in messages %}
+        <div class="toast align-items-center text-bg-{{ message.tags }} border-0 mb-2 show" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    {{ message }}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if orders %}
+    <div class="row g-4">
+        {% for order in orders %}
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100 order-card position-relative">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Order #{{ order.id }}</h5>
+                    <small class="text-muted">{{ order.created_at|date:"F j, Y, g:i a" }}</small>
+                </div>
+                <div class="card-body">
+                    <!-- Products in Order -->
+                    <ul class="list-group list-group-flush mb-3">
+                        {% for item in order.orderitem_set.all %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                            <span>{{ item.product.name|truncatechars:30 }}</span>
+                            <span class="fw-bold text-primary">₹{{ item.total_price }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    <!-- Total Amount & Status -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-bold fs-5">Total: ₹{{ order.total_amount }}</span>
+                        <span class="badge
+                            {% if order.status == 'pending' %} bg-warning
+                            {% elif order.status == 'confirmed' %} bg-primary
+                            {% elif order.status == 'packed' %} bg-info
+                            {% elif order.status == 'shipped' %} bg-secondary
+                            {% elif order.status == 'delivered' %} bg-success
+                            {% elif order.status == 'cancelled' %} bg-danger
+                            {% endif %} px-3 py-2 fs-6">
+                            {{ order.get_status_display }}
+                        </span>
+                    </div>
+
+                    <!-- Admin Buttons -->
+                    {% if user.is_staff and order.status == 'pending' %}
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'orders:update_order_status' order.id 'confirmed' %}" class="btn btn-success btn-sm flex-fill">Confirm</a>
+                        <a href="{% url 'orders:update_order_status' order.id 'cancelled' %}" class="btn btn-danger btn-sm flex-fill">Cancel</a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Hover effect -->
+                <a href="{% url 'orders:order_detail' order.id %}" class="stretched-link"></a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info shadow-sm text-center py-5 rounded">
+        <h5 class="mb-2">You have no orders yet!</h5>
+        <p class="mb-3">Browse our products and place your first order.</p>
+        <a href="{% url 'products:product_list' %}" class="btn btn-primary btn-lg">Shop Now</a>
+    </div>
+    {% endif %}
+
+</div>
+
+<!-- Styles -->
+<style>
+.order-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.order-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+.order-card .badge {
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+.order-card ul.list-group li {
+    border: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+.toast {
+    min-width: 250px;
+}
+</style>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+    toastElList.map(function(toastEl) {
+        new bootstrap.Toast(toastEl, { delay: 4000 }).show();
+    });
+});
+</script>
+{% endblock %}

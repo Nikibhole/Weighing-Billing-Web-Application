@@ -1,0 +1,31 @@
+{% extends 'myapp/index.html' %}
+{% block title %}Company-Name-Services{% endblock %}
+{% load static %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row align-items-center">
+        <!-- Left side image -->
+        <div class="col-md-6 mb-4 mb-md-0">
+            <img src="/static/imgs/services.avif" alt="Services Image" class="img-fluid rounded">
+        </div>
+
+        <!-- Right side services content -->
+        <div class="col-md-6">
+            <h2>Our Services</h2>
+            <p>We offer a wide range of professional services to help your business thrive:</p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">✔ Web Development</li>
+                <li class="list-group-item">✔ Mobile App Development</li>
+                <li class="list-group-item">✔ Digital Marketing</li>
+                <li class="list-group-item">✔ Cloud & DevOps Solutions</li>
+                <li class="list-group-item">✔ IT Consulting & Support</li>
+            </ul>
+            <p class="mt-3">
+                Our expert team is dedicated to delivering custom solutions that drive results and ensure your business
+                stays ahead in the digital era.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

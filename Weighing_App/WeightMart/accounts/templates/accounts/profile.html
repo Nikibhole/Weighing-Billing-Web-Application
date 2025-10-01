@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+
+
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <div class="profile-header p-4 rounded shadow"
+                 style="background: linear-gradient(135deg, #4CAF50, #81C784); color: #fff;">
+<!--                <img src="{% if user.profile.image %}{{ user.profile.image.url }}{% else %}{% static 'imgs/default-user.png' %}{% endif %}"-->
+<!--                     alt="Profile Image" class="rounded-circle mb-3" width="120" height="120">-->
+                <h2 class="fw-bold">{{ user.first_name|default:user.username }} {{ user.last_name }}</h2>
+                <p class="mb-1">{{ user.email }}</p>
+                <a href="{% url 'accounts:edit-profile' %}" class="btn btn-light btn-sm mt-2">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <div class="card glass-card p-3 shadow">
+                <h4 class="mb-3">Basic Details</h4>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Username:</strong> {{ user.username }}</li>
+                    <li class="list-group-item"><strong>First Name:</strong> {{ user.first_name }}</li>
+                    <li class="list-group-item"><strong>Last Name:</strong> {{ user.last_name }}</li>
+                    <li class="list-group-item"><strong>Email:</strong> {{ user.email }}</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="col-md-6 mb-4">
+            <div class="card glass-card p-3 shadow">
+                <h4 class="mb-3">Account Preferences</h4>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Member Since:</strong> {{ user.date_joined|date:"F j, Y" }}</li>
+                    <li class="list-group-item"><strong>Staff:</strong> {{ user.is_staff|yesno:"Yes,No" }}</li>
+                    <li class="list-group-item"><strong>Active:</strong> {{ user.is_active|yesno:"Yes,No" }}</li>
+                    <li class="list-group-item"><a href="{% url 'accounts:change-password' %}"
+                                                   class="btn btn-success btn-sm mt-2">Change Password</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card glass-card p-3 shadow">
+                <h4 class="mb-3">Saved Addresses</h4>
+                {% if addresses %}
+                <div class="list-group">
+                    {% for address in addresses %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ address.full_name }}</strong> -
+                            {{ address.address_line }}, {{ address.city }}, {{ address.state }} - {{ address.zip_code }}
+                            <br>Country: {{ address.country }} | Phone: {{ address.phone }}
+                        </div>
+                        <div>
+
+                            <a href="{% url 'accounts:edit-address' address.id %}"
+                               class="btn btn-primary btn-sm">Edit</a>
+                            <a href="{% url 'accounts:delete-address' address.id %}" class="btn btn-danger btn-sm">Delete</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p>No addresses saved yet. <a href="{% url 'accounts:add-address' %}">Add Address</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card glass-card p-3 shadow">
+                <h4 class="mb-3">Recent Orders</h4>
+                {% if orders %}
+                <table class="table table-hover">
+                    <thead class="table-success">
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.created_at|date:"F j, Y" }}</td>
+                        <td>{{ order.status|capfirst }}</td>
+                        <td>₹{{ order.total_amount }}</td>
+                        <td><a href="{% url 'orders:order_detail' order.id %}" class="btn btn-sm btn-primary">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p>No orders placed yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<style>
+    .glass-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .table-success {
+        background-color: rgba(76, 175, 80, 0.3) !important;
+    }
+</style>
+{% endblock %}

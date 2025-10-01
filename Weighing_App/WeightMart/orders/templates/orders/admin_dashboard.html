@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h3>Admin Dashboard – Sales & Profit ({{ now|date:"F Y" }})</h3>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Revenue</h5>
+                    <p class="card-text">₹{{ total_revenue }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Profit</h5>
+                    <p class="card-text">₹{{ total_profit }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-4 p-3">
+        <canvas id="salesChart"></canvas>
+    </div>
+
+    <h5 class="mt-4">Top 5 Selling Products</h5>
+    <table class="table table-bordered mt-2">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity Sold</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in top_products %}
+            <tr>
+                <td>{{ product.product__name }}</td>
+                <td>{{ product.quantity_sold }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('salesChart').getContext('2d');
+const salesData = {
+    labels: [{% for day in daily_sales %}'{{ day.day }}',{% endfor %}],
+    datasets: [{
+        label: 'Daily Revenue',
+        data: [{% for day in daily_sales %}{{ day.total }},{% endfor %}],
+        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        borderWidth: 1
+    }]
+};
+new Chart(ctx, {
+    type: 'bar',
+    data: salesData,
+    options: { scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}

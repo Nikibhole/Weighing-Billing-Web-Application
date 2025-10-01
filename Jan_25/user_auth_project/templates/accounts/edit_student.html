@@ -1,0 +1,106 @@
+{% extends 'accounts/index.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-11">
+            <h6>Welcome {{user.username}}</h6>
+
+        </div>
+        <div class="col-md-1">
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger">Logout</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="text-center">College Registration Form Update</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-12 d-flex justify-content-center align-items-center">
+            <img src="/static/imgs/Registration.jpg" class="img-thumbnail h-75">
+        </div>
+
+        <div class="col-md-6 col-12">
+            {% if messages %}
+            <div class="container">
+                {% for m in messages %}
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    {{m}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% endif %}
+            <form method="post" enctype="multipart/form-data" action="{% url 'submit_register' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="fullname" class="form-label">FullName</label>
+                    <input type="text" class="form-control w-100" id="fullname" value="{{student.full_name}}"
+                           placeholder="Enter fullname here" name="fullname" autocomplete="off" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control w-100" id="email" value="{{student.email}}"
+                           placeholder="Enter email here" name="email" autocomplete="off" required>
+                </div>
+
+
+                <div class="mb-3">
+                    <label for="dob" class="form-label">Date of Birth</label>
+                    <input type="date" class="form-control w-100" id="dob" value="{{ student.dob|date:'Y-m-d' }}"
+                           name="dob" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="gender" class="form-label">Gender</label>
+                    <select class="form-select" id="gender" name="gender" required>
+                        <option value="">---Select---</option>
+                        <option value="Male" {% if student.gender == "Male" %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if student.gender == "Female" %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if student.gender == "Other" %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="course" class="form-label">Course</label>
+                    <select class="form-select" id="course" name="course" required>
+                        <option value="">---Select---</option>
+                        <option value="B.Tech" {% if student.course == "B.Tech" %}selected{% endif %}>B.Tech</option>
+                        <option value="M.Tech" {% if student.course == "M.Tech" %}selected{% endif %}>M.Tech</option>
+                        <option value="MCA" {% if student.course == "MCA" %}selected{% endif %}>MCA</option>
+                        <option value="BCA" {% if student.course == "BCA" %}selected{% endif %}>BCA</option>
+                        <option value="B.Sc" {% if student.course == "B.Sc" %}selected{% endif %}>B.Sc</option>
+                        <option value="BE" {% if student.course == "BE" %}selected{% endif %}>BE</option>
+
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="mob" class="form-label">Mobile Number</label>
+                    <input type="number" class="form-control w-100" id="mob" value="{{student.mobile}}"
+                           placeholder="Enter mobile number here" name="mob" autocomplete="off" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="add" class="form-label">Full Address</label>
+                    <textarea class="form-control" name="add" id="add" autocomplete="off" required>{{student.address}}</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="formFile" class="form-label">Upload</label>
+                    <input class="form-control" type="file" id="formFile" name="image">
+                </div>
+                <button type="submit" class="btn btn-outline-primary w-25" id="regi">Update</button>
+                <button class="btn btn-outline-secondary w-25" id="clear">Clear</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

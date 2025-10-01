@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid px-0">
+
+
+    <section class="hero-section position-relative text-white text-center" style="background-image: url('{% static 'imgs/hero-bg.jpg' %}'); background-size: cover; background-position: center; height: 400px;">
+        <div class="hero-overlay d-flex flex-column justify-content-center align-items-center h-100" style="background: rgba(0,0,0,0.5);">
+            <h1 class="fw-bold display-4">Welcome to WeightMart</h1>
+            <p class="lead mb-3">Premium Gym, Kitchen, and Industrial Weights at unbeatable prices!</p>
+            <a href="{% url 'products:product_list' %}" class="btn btn-warning btn-lg">Start Shopping</a>
+        </div>
+    </section>
+
+
+    <section class="container my-5">
+        <h3 class="fw-bold mb-4">Shop by Category</h3>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <a href="{% url 'products:product_list' %}?category=gym" class="text-decoration-none">
+                    <div class="card category-card h-100 text-center shadow-sm border-0 hover-scale">
+                        <img src="{% static 'imgs/m8.jpg' %}" class="card-img-top" alt="Gym Weights">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-dark">Gym Weights</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="{% url 'products:product_list' %}?category=kitchen" class="text-decoration-none">
+                    <div class="card category-card h-100 text-center shadow-sm border-0 hover-scale">
+                        <img src="{% static 'imgs/m9.jpg' %}" class="card-img-top" alt="Kitchen Scales">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-dark">Kitchen Scales</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="{% url 'products:product_list' %}?category=industrial" class="text-decoration-none">
+                    <div class="card category-card h-100 text-center shadow-sm border-0 hover-scale">
+                        <img src="{% static 'imgs/m2.jpg' %}" class="card-img-top" alt="Industrial Weights">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-dark">Industrial Weights</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    {% if featured_products %}
+    <section class="container my-5">
+        <h3 class="fw-bold mb-4">Featured Products</h3>
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card h-100 shadow-sm position-relative">
+                    {% if product.is_featured %}
+                        <span class="position-absolute top-0 start-0 m-2 px-2 py-1 rounded" style="background-color:#2874f0; color:#fff; font-weight:600; font-size:0.8rem;">Featured</span>
+                    {% endif %}
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top p-2" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static 'imgs/default-product.jpg' %}" class="card-img-top p-2" alt="{{ product.name }}">
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">{{ product.name|truncatechars:25 }}</h6>
+                        <p class="text-muted small">{{ product.description|truncatewords:12 }}</p>
+                        <p class="fw-bold text-success mb-2">₹{{ product.price }}</p>
+                        <div class="mt-auto d-flex gap-2">
+                            <a href="{% url 'products:product_detail' product.id %}" class="btn btn-outline-primary btn-sm flex-fill">View</a>
+                            <a href="{% url 'cart:add_to_cart' product.id %}" class="btn btn-warning btn-sm flex-fill">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+
+    <section class="container my-5">
+        <h3 class="fw-bold mb-4">Deals & Promotions</h3>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card bg-warning text-dark h-100 shadow-sm p-4 d-flex align-items-center justify-content-center">
+                    <h5>Up to 20% off on Gym Weights</h5>
+                    <a href="{% url 'products:product_list' %}" class="btn btn-dark mt-3">Shop Now</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card bg-success text-white h-100 shadow-sm p-4 d-flex align-items-center justify-content-center">
+                    <h5>Buy 2 Kitchen Scales, Get 1 Free</h5>
+                    <a href="{% url 'products:product_list' %}" class="btn btn-dark mt-3">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="container my-5">
+        <h3 class="fw-bold mb-4">All Products</h3>
+        <div class="row g-4">
+            {% for product in all_products %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card h-100 shadow-sm position-relative">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top p-2" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static 'imgs/default-product.jpg' %}" class="card-img-top p-2" alt="{{ product.name }}">
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title fw-bold">{{ product.name|truncatechars:25 }}</h6>
+                        <p class="text-muted small">{{ product.description|truncatewords:12 }}</p>
+                        <p class="fw-bold text-success mb-2">₹{{ product.price }}</p>
+                        <div class="mt-auto d-flex gap-2">
+                            <a href="{% url 'products:product_detail' product.id %}" class="btn btn-outline-primary btn-sm flex-fill">View</a>
+                            <a href="{% url 'cart:add_to_cart' product.id %}" class="btn btn-warning btn-sm flex-fill">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center">No products available.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+
+<style>
+.hover-scale:hover { transform: scale(1.05); transition: 0.3s ease-in-out; }
+.hero-section .hero-overlay h1 { text-shadow: 2px 2px 6px rgba(0,0,0,0.7); }
+.category-card img { height: 180px; object-fit: cover; border-radius: 8px; }
+</style>
+{% endblock %}
+
+{% block footer %}
+<footer class="bg-dark text-white mt-5 pt-5 pb-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-bold text-warning">WeightMart</h5>
+                <p>Your trusted store for electronic weights.</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-bold text-warning">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'home' %}" class="text-white text-decoration-none">Home</a></li>
+                    <li><a href="{% url 'products:product_list' %}" class="text-white text-decoration-none">Products</a></li>
+                    <li><a href="{% url 'orders:order_list' %}" class="text-white text-decoration-none">Orders</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5 class="fw-bold text-warning">Contact</h5>
+                <p>Email: support@weightmart.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+        </div>
+        <div class="text-center mt-3 border-top pt-3 border-secondary">
+            &copy; 2025 WeightMart. All rights reserved.
+        </div>
+    </div>
+</footer>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "services/base_service.html" %}
+{% load static %}
+
+{% block content %}
+{% with title="Delivery & Installation" subtitle="Safe delivery and precise installation for every product." %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">{{ title }}</h2>
+        <p class="fs-5 text-muted">{{ subtitle }}</p>
+    </div>
+
+    <div class="fs-5 text-muted" style="max-width: 800px; margin: auto;">
+        <p>We ensure that every electronic weight you purchase is delivered safely and installed professionally for immediate use.</p>
+        <ul>
+            <li>Secure packaging and transport</li>
+            <li>On-site installation by trained staff</li>
+            <li>Testing and demonstration after setup</li>
+        </ul>
+        <p>Enjoy peace of mind knowing your equipment is set up correctly and ready for accurate measurements.</p>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'accounts:contact' %}" class="btn btn-primary btn-lg shadow-sm" style="border-radius: 10px;">
+                Schedule Your Consultation
+            </a>
+        </div>
+    </div>
+</div>
+{% endwith %}
+{% endblock %}

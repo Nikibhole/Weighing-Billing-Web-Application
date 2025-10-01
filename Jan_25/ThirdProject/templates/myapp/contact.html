@@ -1,0 +1,39 @@
+{% extends 'myapp/index.html' %}
+{% block title %}Company-Name-Contact{% endblock %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row align-items-center">
+        <!-- Left side image -->
+        <div class="col-md-6 mb-4 mb-md-0">
+            <img src="/static/imgs/contact-us.avif" alt="Contact Us Image" class="img-fluid rounded">
+        </div>
+
+        <!-- Right side contact form -->
+        <div class="col-md-6">
+            <h2>Contact Us</h2>
+            <form>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="Enter your name">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your email">
+                </div>
+                <div class="mb-3">
+                    <label for="mobile" class="form-label">Mobile</label>
+                    <input type="tel" id="mobile" class="form-control" placeholder="Enter your mobile number">
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" class="form-control" rows="4"
+                              placeholder="Type your message here"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Send Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

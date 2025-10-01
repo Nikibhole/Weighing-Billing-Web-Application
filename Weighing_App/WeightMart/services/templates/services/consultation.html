@@ -1,0 +1,74 @@
+{% extends "services/base_service.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-5">Product Consultation</h1>
+        <p class="text-muted fs-5">Expert guidance to choose the right weight system for your business.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card p-4 shadow-sm border-0" style="border-radius: 15px; background: #ffffff;">
+                <h3 class="fw-semibold mb-3 text-primary">Why Choose Our Consultation?</h3>
+                <p class="text-muted fs-5">Our experts help you make informed decisions to optimize your operations,
+                    improve accuracy, and save costs.</p>
+
+                <ul class="list-unstyled mt-4 mb-4">
+                    <li class="mb-3 d-flex align-items-start">
+                        <span class="badge bg-primary rounded-circle me-3"
+                              style="width:30px; height:30px; display:flex; align-items:center; justify-content:center;">
+                            <i class="bi bi-lightbulb fs-6 text-white"></i>
+                        </span>
+                        <div>
+                            <strong>Tailored Recommendations:</strong> Choose the best products for your workflow and
+                            requirements.
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <span class="badge bg-primary rounded-circle me-3"
+                              style="width:30px; height:30px; display:flex; align-items:center; justify-content:center;">
+                            <i class="bi bi-gear fs-6 text-white"></i>
+                        </span>
+                        <div>
+                            <strong>Workflow Optimization:</strong> Integrate weighing systems seamlessly into your
+                            operations.
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <span class="badge bg-primary rounded-circle me-3"
+                              style="width:30px; height:30px; display:flex; align-items:center; justify-content:center;">
+                            <i class="bi bi-cash fs-6 text-white"></i>
+                        </span>
+                        <div>
+                            <strong>Cost-effective Solutions:</strong> Get the most value without compromising on
+                            quality.
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="text-center mt-4">
+                    <a href="{% url 'accounts:contact' %}" class="btn btn-primary btn-lg shadow-sm"
+                       style="border-radius: 10px;">
+                        Schedule Your Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card p, .card li {
+        color: #555;
+    }
+    .btn-primary {
+        background-color: #007BFF;
+        border: none;
+    }
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}

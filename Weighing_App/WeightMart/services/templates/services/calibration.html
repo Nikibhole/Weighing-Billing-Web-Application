@@ -1,0 +1,29 @@
+{% extends "services/base_service.html" %}
+{% load static %}
+
+{% block content %}
+{% with title="Calibration & Testing" subtitle="Ensure accurate measurements every time." %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">{{ title }}</h2>
+        <p class="fs-5 text-muted">{{ subtitle }}</p>
+    </div>
+
+    <div class="fs-5 text-muted" style="max-width: 800px; margin: auto;">
+        <p>Our calibration and testing service guarantees your electronic scales are always precise. We use certified tools and follow industry standards.</p>
+        <ul>
+            <li>Calibration for all electronic weight types</li>
+            <li>Quick turnaround and accurate results</li>
+            <li>Professional documentation and certificates</li>
+        </ul>
+        <p>Keep your business compliant and maintain the trust of your customers with our trusted calibration service.</p>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'accounts:contact' %}" class="btn btn-primary btn-lg shadow-sm" style="border-radius: 10px;">
+                Schedule Your Consultation
+            </a>
+        </div>
+    </div>
+</div>
+{% endwith %}
+{% endblock %}

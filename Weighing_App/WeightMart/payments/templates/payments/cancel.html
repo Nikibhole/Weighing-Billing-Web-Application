@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5 text-center">
+    <div class="card p-5 shadow-sm">
+        <h2 class="text-danger">Payment Cancelled</h2>
+        <p>Your payment was not completed. You can try again.</p>
+        <a href="{% url 'cart:cart_detail' %}" class="btn btn-primary mt-3">Return to Cart</a>
+    </div>
+</div>
+{% endblock %}

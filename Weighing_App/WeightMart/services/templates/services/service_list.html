@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="position-relative text-white text-center mb-5" style="background-image: url('{% static 'imgs/services-hero.jpg' %}'); background-size: cover; background-position: center; height: 300px;">
+    <div class="d-flex flex-column justify-content-center align-items-center h-100" style="background: rgba(0,0,0,0.5);">
+        <h1 class="display-4 fw-bold">Our Services</h1>
+        <p class="lead">Professional services to help you get the best from your electronic weights.</p>
+    </div>
+</section>
+
+<div class="container mb-5">
+    <h2 class="fw-bold mb-4 text-center">Explore Our Services</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 p-4 hover-shadow">
+                <h5 class="fw-bold">Calibration & Testing</h5>
+                <p class="text-muted">Ensure your weights are accurate with our professional calibration and testing services for all electronic scales.</p>
+                <a href="{% url 'services:calibration' %}" class="btn btn-warning mt-auto">Learn More</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 p-4 hover-shadow">
+                <h5 class="fw-bold">Repair & Maintenance</h5>
+                <p class="text-muted">Get quick and reliable repair and maintenance services to keep your weights in perfect working condition.</p>
+                <a href="{% url 'services:repair' %}" class="btn btn-warning mt-auto">Learn More</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 p-4 hover-shadow">
+                <h5 class="fw-bold">Product Consultation</h5>
+                <p class="text-muted">Our experts help you choose the right electronic weights based on your needs and usage patterns.</p>
+                <a href="{% url 'services:consultation' %}" class="btn btn-warning mt-auto">Learn More</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 p-4 hover-shadow">
+                <h5 class="fw-bold">Delivery & Installation</h5>
+                <p class="text-muted">We provide safe delivery and professional installation for all our electronic weight products.</p>
+                <a href="{% url 'services:delivery' %}" class="btn btn-warning mt-auto">Learn More</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 p-4 hover-shadow">
+                <h5 class="fw-bold">Warranty & Support</h5>
+                <p class="text-muted">Benefit from our product warranty and responsive customer support for hassle-free service.</p>
+                <a href="{% url 'services:warranty' %}" class="btn btn-warning mt-auto">Learn More</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 p-4 hover-shadow">
+                <h5 class="fw-bold">Training & Workshops</h5>
+                <p class="text-muted">Learn how to use, calibrate, and maintain your electronic weights through our training programs and workshops.</p>
+                <a href="{% url 'services:training' %}" class="btn btn-warning mt-auto">Learn More</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+.hover-shadow:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: 0.3s ease-in-out;
+}
+</style>
+
+{% endblock %}

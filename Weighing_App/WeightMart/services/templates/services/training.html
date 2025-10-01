@@ -1,0 +1,29 @@
+{% extends "services/base_service.html" %}
+{% load static %}
+
+{% block content %}
+{% with title="Training & Workshops" subtitle="Learn to use, maintain, and calibrate your weights effectively." %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">{{ title }}</h2>
+        <p class="fs-5 text-muted">{{ subtitle }}</p>
+    </div>
+
+    <div class="fs-5 text-muted" style="max-width: 800px; margin: auto;">
+        <p>Our hands-on workshops and training sessions equip you with the knowledge to operate and maintain your electronic weights efficiently.</p>
+        <ul>
+            <li>Calibration and usage best practices</li>
+            <li>Maintenance and troubleshooting tips</li>
+            <li>Practical demonstrations by experts</li>
+        </ul>
+        <p>Empower your team with the skills to maximize product lifespan and accuracy.</p>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'accounts:contact' %}" class="btn btn-primary btn-lg shadow-sm" style="border-radius: 10px;">
+                Contact Us to Register
+            </a>
+        </div>
+    </div>
+</div>
+{% endwith %}
+{% endblock %}

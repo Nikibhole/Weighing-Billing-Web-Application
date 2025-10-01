@@ -1,0 +1,29 @@
+{% extends "services/base_service.html" %}
+{% load static %}
+
+{% block content %}
+{% with title="Repair & Maintenance" subtitle="Fast and reliable repair services for all your scales." %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">{{ title }}</h2>
+        <p class="fs-5 text-muted">{{ subtitle }}</p>
+    </div>
+
+    <div class="fs-5 text-muted" style="max-width: 800px; margin: auto;">
+        <p>Our expert technicians handle all repair and maintenance needs efficiently, ensuring minimal downtime for your business.</p>
+        <ul>
+            <li>Professional repair of all electronic scales</li>
+            <li>Routine maintenance for longevity</li>
+            <li>Original replacement parts and quality assurance</li>
+        </ul>
+        <p>Trust our team to keep your equipment running perfectly and avoid unnecessary service interruptions.</p>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'accounts:contact' %}" class="btn btn-primary btn-lg shadow-sm" style="border-radius: 10px;">
+                Schedule Your Consultation
+            </a>
+        </div>
+    </div>
+</div>
+{% endwith %}
+{% endblock %}

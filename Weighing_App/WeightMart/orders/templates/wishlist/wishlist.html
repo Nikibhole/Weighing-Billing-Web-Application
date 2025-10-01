@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">My Wishlist</h2>
+
+    {% if items %}
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Product</th>
+                    <th>Price (₹)</th>
+                    <th>Stock Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>
+                        <a href="{% url 'products:product_detail' item.product.id %}">
+                            {{ item.product.name }}
+                        </a>
+                    </td>
+                    <td>
+                        {% if item.product.discount_price %}
+                            <span class="text-danger">₹{{ item.product.discount_price }}</span>
+                            <del class="text-muted">₹{{ item.product.price }}</del>
+                        {% else %}
+                            ₹{{ item.product.price }}
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if item.product.is_in_stock %}
+                            <span class="badge bg-success">In Stock</span>
+                        {% else %}
+                            <span class="badge bg-danger">Out of Stock</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if item.product.is_in_stock %}
+                        <a href="{% url 'orders:move_to_cart' item.product.id %}" class="btn btn-primary btn-sm">Move to Cart</a>
+                        {% endif %}
+                        <a href="{% url 'orders:remove_from_wishlist' item.product.id %}" class="btn btn-danger btn-sm">Remove</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No items in your wishlist yet. <a href="{% url 'products:product_list' %}">Shop now</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}
